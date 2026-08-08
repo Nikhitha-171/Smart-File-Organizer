@@ -1,208 +1,24 @@
 # Smart File Organizer
 
-A DSA-based file management application developed in **C** with a **Raylib GUI**.
-
-Smart File Organizer scans a selected folder, displays its files, provides file statistics, searches for files, sorts files alphabetically, organizes files into category-based folders, and generates a report.
-
----
-
-## Project Overview
-
-Managing a folder containing many different types of files can become difficult and time-consuming.
-
-The **Smart File Organizer** automates this process by:
-
-- Scanning files from a selected folder
-- Displaying files in a graphical interface
-- Categorizing files based on their extensions
-- Searching for files
-- Sorting files alphabetically (A-Z)
-- Displaying file statistics
-- Organizing files into category folders
-- Generating a text report
-
-The project demonstrates the practical use of **Data Structures and Algorithms in C**.
+A **DSA-based file management application** developed using **C and Raylib**.  
+The application scans a selected folder, displays files, searches and sorts them, organizes them into category-based folders, and generates a report.
 
 ---
 
 ## Features
 
-### 1. Browse Folder
-
-Allows the user to select a folder using a Windows folder selection dialog.
-
-### 2. Scan Folder
-
-Scans the selected folder and stores file information in a linked list.
-
-The following information is maintained:
-
-- File name
-- File path
-- File category
-- File size
-
-### 3. Display Files
-
-Displays the scanned files directly in the GUI.
-
-The display includes:
-
-| File Name | Category | Size |
-|---|---|---|
-| house.csv | Spreadsheets | 2.45 KB |
-| Sample.java | Source Code | 1.20 KB |
-| song.mp3 | Audio | 4.32 MB |
-
-The file list can be scrolled when there are many files.
-
-### 4. Search
-
-Allows the user to search for a file by its exact file name.
-
-Example:
-
-```text
-Search: house.csv
-
-FOUND: house.csv | Spreadsheets | 2.45 KB
-```
-
-### 5. Statistics
-
-Displays file statistics through the GUI.
-
-The statistics include:
-
-- Total number of files
-- Images
-- Documents
-- Spreadsheets
-- Presentations
-- Audio
-- Videos
-- Archives
-- Source Code
-- Programs
-- Others
-- Total file size
-
-The total size is displayed in MB.
-
-### 6. Sort A-Z
-
-Sorts files alphabetically according to their file names.
-
-The project uses **Merge Sort** to perform the sorting.
-
-Example:
-
-Before sorting:
-
-```text
-song.mp3
-animal.zip
-house.csv
-approx.pdf
-```
-
-After sorting:
-
-```text
-animal.zip
-approx.pdf
-house.csv
-song.mp3
-```
-
-Sorting changes the order of files in the application's linked list. It does not rename or physically rearrange files in the Windows folder.
-
-### 7. Organize Files
-
-Organizes files into separate category folders inside the selected folder.
-
-For example:
-
-```text
-Selected Folder
-|
-+-- Images
-|   +-- con.jpeg
-|   +-- pic.jpeg
-|   +-- URL QR Code.png
-|
-+-- Documents
-|   +-- approx.pdf
-|   +-- hello.txt
-|   +-- srs doc.docx
-|
-+-- Spreadsheets
-|   +-- house.csv
-|   +-- disease.csv
-|   +-- data.xlsx
-|
-+-- Audio
-|   +-- song.mp3
-|
-+-- Archives
-|   +-- animal-sleep-project.zip
-|
-+-- Source Code
-    +-- Sample.java
-```
-
-The GUI displays the organization result and the category folders created.
-
-### 8. Report Generation
-
-Generates a text file named:
-
-```text
-report.txt
-```
-
-The report contains:
-
-- Selected folder
-- Total number of files
-- Category-wise file counts
-- Total file size
-- Individual file details
-- File name
-- Category
-- File size
-- File path
-
-Example:
-
-```text
-=========================================
-      SMART FILE ORGANIZER REPORT
-=========================================
-
-Folder:
-D:\Smart_file_organiser\sample_folder
-
-Total Files      : 14
-Images           : 3
-Documents        : 3
-Spreadsheets     : 3
-Presentations    : 1
-Audio            : 1
-Videos           : 0
-Archives         : 1
-Source Code      : 1
-Programs         : 0
-Others           : 1
-
-Total Size : 5.42 MB
-```
+- 📁 **Browse Folder** – Select a folder using a Windows folder dialog.
+- 🔍 **Scan Files** – Scan files and store their details using a linked list.
+- 📋 **Display Files** – View file name, category, and size in the GUI.
+- 🔎 **Search** – Search for a file by its exact name.
+- 📊 **Statistics** – Display total files, category-wise counts, and total size.
+- 🔤 **Sort A-Z** – Sort files alphabetically using Merge Sort.
+- 📂 **Organize** – Move files into category-based folders.
+- 📄 **Report** – Generate a `report.txt` containing file statistics and details.
 
 ---
 
 ## File Categories
-
-Files are categorized based on their extensions.
 
 | Category | Examples |
 |---|---|
@@ -215,58 +31,32 @@ Files are categorized based on their extensions.
 | Archives | `.zip`, `.rar`, `.7z` |
 | Source Code | `.c`, `.cpp`, `.java`, `.py` |
 | Programs | `.exe` |
-| Others | Other unsupported extensions |
+| Others | Other file types |
 
 ---
 
-## Data Structures and Algorithms Used
-
-The project is designed as a **DSA-based application**.
+## Data Structures & Algorithms
 
 ### Linked List
+Used to store the details of scanned files dynamically.
 
-A linked list is used to store information about scanned files.
+Each node contains:
 
-Each node contains information such as:
-
-```text
-File Name
-File Path
-Category
-Size
-Next Node
-```
-
-The linked list allows files to be dynamically stored as they are scanned.
+- File name
+- File path
+- Category
+- File size
+- Pointer to the next node
 
 ### Merge Sort
+Used to sort files alphabetically.
 
-**Merge Sort** is used for sorting files alphabetically.
-
-The linked list is divided into smaller parts, sorted recursively, and then merged.
-
-Time complexity:
-
-```text
-Best Case    : O(n log n)
-Average Case : O(n log n)
-Worst Case   : O(n log n)
-```
+**Time Complexity:** `O(n log n)`
 
 ### Linear Search
+Used to search for files by name.
 
-The search feature traverses the linked list and compares file names to find the requested file.
-
-Time complexity:
-
-```text
-Best Case    : O(1)
-Worst Case   : O(n)
-```
-
-### File Traversal
-
-The scanner traverses the selected directory and collects information about the files present in it.
+**Worst-case Time Complexity:** `O(n)`
 
 ---
 
@@ -274,306 +64,160 @@ The scanner traverses the selected directory and collects information about the 
 
 ```text
 Smart-File-Organizer/
-|
-+-- gui_main.c
-|
-+-- linkedlist.c
-+-- linkedlist.h
-|
-+-- scanner.c
-+-- scanner.h
-|
-+-- statistics.c
-+-- statistics.h
-|
-+-- search.c
-+-- search.h
-|
-+-- sort.c
-+-- sort.h
-|
-+-- organizer.c
-+-- organizer.h
-|
-+-- report.c
-+-- report.h
-|
-+-- globals.c
-+-- globals.h
-|
-+-- utils.c
-+-- utils.h
-|
-+-- .gitignore
-+-- README.md
-```
-
----
-
+│
+├── gui_main.c
+├── linkedlist.c
+├── linkedlist.h
+├── scanner.c
+├── scanner.h
+├── statistics.c
+├── statistics.h
+├── search.c
+├── search.h
+├── sort.c
+├── sort.h
+├── organizer.c
+├── organizer.h
+├── report.c
+├── report.h
+├── globals.c
+├── globals.h
+├── utils.c
+├── utils.h
+├── .gitignore
+└── README.md
 ## Technologies Used
 
-- C
-- Raylib
-- GCC
-- MSYS2 / UCRT64
-- Windows File System
-- Git
-- GitHub
+- **C**
+- **Raylib**
+- **GCC / MinGW-w64**
+- **Windows File System**
+- **Git & GitHub**
+- **VS Code**
 
 ---
 
 ## Requirements
 
-The project is intended to run on **Windows**.
-
-Required software:
-
-- GCC
-- MSYS2
+- Windows
+- GCC / MinGW-w64
 - Raylib
 - Git
+- VS Code (recommended)
+
+> **Note:** MSYS2 UCRT64 is not mandatory. If GCC is already working in VS Code, you can use the existing GCC environment and configure Raylib for it.
 
 ---
 
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/Nikhitha-171/Smart-File-Organizer.git
+git clone https://github.com/Nikhitha-171/Smart-File-Organizer
 cd Smart-File-Organizer
-```
+## Raylib Setup
 
-Compile the project using:
+### Option 1: VS Code + Existing GCC
 
-```bash
-gcc gui_main.c linkedlist.c scanner.c statistics.c search.c sort.c organizer.c report.c utils.c globals.c -o SmartFileOrganizer.exe -lraylib -lshell32 -lopengl32 -lgdi32 -lwinmm
-```
+If GCC is already installed and working in VS Code, **MSYS2 UCRT64 is not mandatory**.
 
-If compilation is successful, the executable
+#### 1. Check GCC
 
-```text
-SmartFileOrganizer.exe
-```
+Open the VS Code terminal and run:
 
-will be created.
+    gcc --version
 
----
+If the GCC version is displayed, your compiler is ready.
 
-## Running the Application
+#### 2. Install Raylib
 
-After successful compilation, run:
+Download a Windows MinGW-w64 compatible Raylib package from:
 
-```bash
-./SmartFileOrganizer.exe
-```
+https://github.com/raysan5/raylib/releases
 
-Or:
+Extract Raylib to a simple location, for example:
 
-```bash
-SmartFileOrganizer.exe
-```
+    C:\raylib
 
-The Smart File Organizer GUI will open.
+Make sure the following files are available:
 
----
+    C:\raylib\include\raylib.h
+    C:\raylib\lib\libraylib.a
 
-## How to Use
+#### 3. Compile the Project
 
-### Step 1 - Browse
+Open the VS Code terminal inside the project folder and run:
 
-Click:
+    gcc gui_main.c linkedlist.c scanner.c statistics.c search.c sort.c organizer.c report.c utils.c globals.c -IC:/raylib/include -LC:/raylib/lib -o SmartFileOrganizer.exe -lraylib -lshell32 -lopengl32 -lgdi32 -lwinmm
 
-```text
-Browse Folder
-```
+#### 4. Run the Application
 
-Select the folder that contains the files you want to manage.
-
-### Step 2 - Scan
-
-Click:
-
-```text
-Scan
-```
-
-The application scans the selected folder and stores the files in the linked list.
-
-### Step 3 - Display
-
-Click:
-
-```text
-Display
-```
-
-The scanned files are displayed in the GUI.
-
-### Step 4 - Search
-
-Click:
-
-```text
-Search
-```
-
-Enter the exact file name and click **Search**.
-
-### Step 5 - Statistics
-
-Click:
-
-```text
-Statistics
-```
-
-The application displays category-wise statistics and total file size.
-
-### Step 6 - Sort
-
-Click:
-
-```text
-Sort A-Z
-```
-
-The files are sorted alphabetically using Merge Sort and the sorted list is displayed in the GUI.
-
-### Step 7 - Organize
-
-Click:
-
-```text
-Organize
-```
-
-The application creates category folders and moves files into their respective folders.
-
-Example:
-
-```text
-house.csv -> Spreadsheets
-song.mp3 -> Audio
-pic.jpeg -> Images
-Sample.java -> Source Code
-```
-
-### Step 8 - Report
-
-Click:
-
-```text
-Report
-```
-
-A `report.txt` file is generated containing the folder statistics and file details.
+    ./SmartFileOrganizer.exe
 
 ---
 
-## Example Workflow
+### Option 2: MSYS2 UCRT64
 
-Suppose the selected folder contains:
+If Raylib is already configured with MSYS2 UCRT64, open the **MSYS2 UCRT64 terminal**, navigate to the project folder, and run:
 
-```text
-animal-sleep-project.zip
-approx.pdf
-con.jpeg
-disease.csv
-hello.txt
-house.csv
-pic.jpeg
-Sample.java
-song.mp3
-```
+    gcc gui_main.c linkedlist.c scanner.c statistics.c search.c sort.c organizer.c report.c utils.c globals.c -o SmartFileOrganizer.exe -lraylib -lshell32 -lopengl32 -lgdi32 -lwinmm
 
-After scanning:
+Then run:
 
-```text
-Files detected: 9
-```
-
-After sorting:
-
-```text
-animal-sleep-project.zip
-approx.pdf
-con.jpeg
-disease.csv
-hello.txt
-house.csv
-pic.jpeg
-Sample.java
-song.mp3
-```
-
-After organizing:
-
-```text
-Archives/
-    animal-sleep-project.zip
-
-Documents/
-    approx.pdf
-    hello.txt
-
-Images/
-    con.jpeg
-    pic.jpeg
-
-Spreadsheets/
-    disease.csv
-    house.csv
-
-Source Code/
-    Sample.java
-
-Audio/
-    song.mp3
-```
+    ./SmartFileOrganizer.exe
 
 ---
 
-## Important Notes
+## How It Works
 
-- The application is designed for **Windows**.
-- The selected folder should contain files that the application can access.
-- The **Sort** operation changes the order of files in the application's linked list.
-- Sort does not physically rearrange files inside the Windows folder.
-- The **Organize** operation physically moves files into category folders.
-- After organizing files, scanning the folder again can be used to update the application's file list.
-- Make sure important files are backed up before using the Organize feature.
+1. **Browse** – Select a folder.
+2. **Scan** – Scan files from the selected folder.
+3. **Display** – View scanned files in the GUI.
+4. **Search** – Search for a specific file.
+5. **Statistics** – View file statistics.
+6. **Sort A-Z** – Sort files using Merge Sort.
+7. **Organize** – Move files into category folders.
+8. **Report** – Generate `report.txt`.
+
+### Example Organization
+
+Before:
+
+    test_folder/
+    ├── house.csv
+    ├── song.mp3
+    ├── pic.jpeg
+    ├── Sample.java
+    └── approx.pdf
+
+After **Organize**:
+
+    test_folder/
+    ├── Spreadsheets/
+    │   └── house.csv
+    ├── Audio/
+    │   └── song.mp3
+    ├── Images/
+    │   └── pic.jpeg
+    ├── Source Code/
+    │   └── Sample.java
+    └── Documents/
+        └── approx.pdf
+
+> **Important:** Sort only changes the order of files in the application's linked list. Organize physically moves files into category folders.
 
 ---
 
-## Project Objectives
+## Team Collaboration
 
-The main objectives of this project are:
+To get the latest project changes:
 
-1. To develop a practical file management application using C.
-2. To apply linked lists to real-world file management.
-3. To implement Merge Sort for efficient file sorting.
-4. To implement searching using linked-list traversal.
-5. To calculate file statistics.
-6. To automate file organization using categories.
-7. To generate a file management report.
-8. To provide a user-friendly graphical interface using Raylib.
+    git pull
 
----
+After making changes:
 
-## Future Enhancements
-
-Possible future improvements include:
-
-- Duplicate file detection
-- Multiple-folder scanning
-- Drag-and-drop folder selection
-- Advanced search options
-- File preview
-- Undo organization
-- Custom categories
-- Improved report formats
-- Additional sorting options
-- Recursive scanning of subfolders
-- Progress indicators for large folders
+    git add .
+    git commit -m "Describe your changes"
+    git push
 
 ---
 
@@ -581,20 +225,17 @@ Possible future improvements include:
 
 **Academic / DSA Project**
 
-The project demonstrates the application of Data Structures and Algorithms to a practical file management problem.
+This project demonstrates the practical application of:
+
+- Linked Lists
+- Merge Sort
+- Searching
+- File Handling
+- File System Operations
+- GUI Programming in C
 
 ---
 
-## Developed With
+## Team
 
-```text
-C
-Raylib
-Linked Lists
-Merge Sort
-Linear Search
-File Handling
-Windows File System
-```
-
-**Smart File Organizer - Organize your files intelligently.**
+Developed as a **college DSA project** using C and Raylib.
