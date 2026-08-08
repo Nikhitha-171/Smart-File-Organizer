@@ -335,14 +335,11 @@ Required software:
 
 ---
 
-## Compilation
-
-Open the **MSYS2 UCRT64 terminal** and navigate to the project folder.
-
-Example:
+## Clone the Repository
 
 ```bash
-cd /path/to/Smart-File-Organizer
+git clone https://github.com/Nikhitha-171/Smart-File-Organizer.git
+cd Smart-File-Organizer
 ```
 
 Compile the project using:
