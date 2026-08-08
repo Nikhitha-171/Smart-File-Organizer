@@ -1,9 +1,8 @@
 # Smart File Organizer
 
-A **DSA-based file management application** developed using **C and Raylib**.  
-The application scans a selected folder, displays files, searches and sorts them, organizes them into category-based folders, and generates a report.
+A **DSA-based file management application** developed using **C and Raylib**.
 
----
+The application scans a selected folder, displays files, searches and sorts them, organizes them into category-based folders, and generates a report.
 
 ## Features
 
@@ -15,8 +14,6 @@ The application scans a selected folder, displays files, searches and sorts them
 - 🔤 **Sort A-Z** – Sort files alphabetically using Merge Sort.
 - 📂 **Organize** – Move files into category-based folders.
 - 📄 **Report** – Generate a `report.txt` containing file statistics and details.
-
----
 
 ## File Categories
 
@@ -33,11 +30,10 @@ The application scans a selected folder, displays files, searches and sorts them
 | Programs | `.exe` |
 | Others | Other file types |
 
----
-
 ## Data Structures & Algorithms
 
 ### Linked List
+
 Used to store the details of scanned files dynamically.
 
 Each node contains:
@@ -49,16 +45,16 @@ Each node contains:
 - Pointer to the next node
 
 ### Merge Sort
+
 Used to sort files alphabetically.
 
 **Time Complexity:** `O(n log n)`
 
 ### Linear Search
+
 Used to search for files by name.
 
 **Worst-case Time Complexity:** `O(n)`
-
----
 
 ## Project Structure
 
@@ -86,6 +82,8 @@ Smart-File-Organizer/
 ├── utils.h
 ├── .gitignore
 └── README.md
+```
+
 ## Technologies Used
 
 - **C**
@@ -94,8 +92,6 @@ Smart-File-Organizer/
 - **Windows File System**
 - **Git & GitHub**
 - **VS Code**
-
----
 
 ## Requirements
 
@@ -107,13 +103,13 @@ Smart-File-Organizer/
 
 > **Note:** MSYS2 UCRT64 is not mandatory. If GCC is already working in VS Code, you can use the existing GCC environment and configure Raylib for it.
 
----
-
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/Nikhitha-171/Smart-File-Organizer
+git clone https://github.com/Nikhitha-171/Smart-File-Organizer.git
 cd Smart-File-Organizer
+```
+
 ## Raylib Setup
 
 ### Option 1: VS Code + Existing GCC
@@ -124,7 +120,9 @@ If GCC is already installed and working in VS Code, **MSYS2 UCRT64 is not mandat
 
 Open the VS Code terminal and run:
 
-    gcc --version
+```bash
+gcc --version
+```
 
 If the GCC version is displayed, your compiler is ready.
 
@@ -136,36 +134,44 @@ https://github.com/raysan5/raylib/releases
 
 Extract Raylib to a simple location, for example:
 
-    C:\raylib
+```text
+C:\raylib
+```
 
 Make sure the following files are available:
 
-    C:\raylib\include\raylib.h
-    C:\raylib\lib\libraylib.a
+```text
+C:\raylib\include\raylib.h
+C:\raylib\lib\libraylib.a
+```
 
 #### 3. Compile the Project
 
 Open the VS Code terminal inside the project folder and run:
 
-    gcc gui_main.c linkedlist.c scanner.c statistics.c search.c sort.c organizer.c report.c utils.c globals.c -IC:/raylib/include -LC:/raylib/lib -o SmartFileOrganizer.exe -lraylib -lshell32 -lopengl32 -lgdi32 -lwinmm
+```bash
+gcc gui_main.c linkedlist.c scanner.c statistics.c search.c sort.c organizer.c report.c utils.c globals.c -IC:/raylib/include -LC:/raylib/lib -o SmartFileOrganizer.exe -lraylib -lshell32 -lopengl32 -lgdi32 -lwinmm
+```
 
 #### 4. Run the Application
 
-    ./SmartFileOrganizer.exe
-
----
+```bash
+./SmartFileOrganizer.exe
+```
 
 ### Option 2: MSYS2 UCRT64
 
 If Raylib is already configured with MSYS2 UCRT64, open the **MSYS2 UCRT64 terminal**, navigate to the project folder, and run:
 
-    gcc gui_main.c linkedlist.c scanner.c statistics.c search.c sort.c organizer.c report.c utils.c globals.c -o SmartFileOrganizer.exe -lraylib -lshell32 -lopengl32 -lgdi32 -lwinmm
+```bash
+gcc gui_main.c linkedlist.c scanner.c statistics.c search.c sort.c organizer.c report.c utils.c globals.c -o SmartFileOrganizer.exe -lraylib -lshell32 -lopengl32 -lgdi32 -lwinmm
+```
 
 Then run:
 
-    ./SmartFileOrganizer.exe
-
----
+```bash
+./SmartFileOrganizer.exe
+```
 
 ## How It Works
 
@@ -182,44 +188,48 @@ Then run:
 
 Before:
 
-    test_folder/
-    ├── house.csv
-    ├── song.mp3
-    ├── pic.jpeg
-    ├── Sample.java
-    └── approx.pdf
+```text
+test_folder/
+├── house.csv
+├── song.mp3
+├── pic.jpeg
+├── Sample.java
+└── approx.pdf
+```
 
 After **Organize**:
 
-    test_folder/
-    ├── Spreadsheets/
-    │   └── house.csv
-    ├── Audio/
-    │   └── song.mp3
-    ├── Images/
-    │   └── pic.jpeg
-    ├── Source Code/
-    │   └── Sample.java
-    └── Documents/
-        └── approx.pdf
+```text
+test_folder/
+├── Spreadsheets/
+│   └── house.csv
+├── Audio/
+│   └── song.mp3
+├── Images/
+│   └── pic.jpeg
+├── Source Code/
+│   └── Sample.java
+└── Documents/
+    └── approx.pdf
+```
 
 > **Important:** Sort only changes the order of files in the application's linked list. Organize physically moves files into category folders.
-
----
 
 ## Team Collaboration
 
 To get the latest project changes:
 
-    git pull
+```bash
+git pull
+```
 
 After making changes:
 
-    git add .
-    git commit -m "Describe your changes"
-    git push
-
----
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
 
 ## Project Type
 
@@ -233,8 +243,6 @@ This project demonstrates the practical application of:
 - File Handling
 - File System Operations
 - GUI Programming in C
-
----
 
 ## Team
 
