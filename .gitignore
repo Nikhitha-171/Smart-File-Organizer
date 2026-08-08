@@ -1,0 +1,17 @@
+# Compiled programs
+*.exe
+*.out
+
+# Generated reports
+report.txt
+selected_folder.txt
+
+# Temporary files
+*.tmp
+
+# VS Code
+.vscode/
+
+# Build folders
+build/
+bin/
