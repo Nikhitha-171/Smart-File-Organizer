@@ -106,7 +106,7 @@ Smart-File-Organizer/
 ## Clone the Repository
 
 ```bash
-git clone https://github.com/Nikhitha-171/Smart-File-Organizer.git
+git clone https://github.com/Nikhitha-171/Smart-File-Organizer
 cd Smart-File-Organizer
 ```
 
